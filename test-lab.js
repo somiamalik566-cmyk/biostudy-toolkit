@@ -1,0 +1,13 @@
+"use strict";
+const assert = require("node:assert/strict");
+const { analyzeDNA } = require("./lab.js");
+const report = analyzeDNA("ac gt acgn");
+assert.equal(report.length, 8);
+assert.deepEqual(report.counts, {A: 2, C: 2, G: 2, T: 1, N: 1});
+assert.equal(Math.round(report.gc * 100) / 100, 57.14);
+assert.equal(report.reverse, "NCGTACGT");
+assert.equal(report.rna, "ACGUACGN");
+assert.equal(analyzeDNA("NN").gc, null);
+assert.throws(() => analyzeDNA("X"));
+assert.throws(() => analyzeDNA(""));
+console.log("All eight JavaScript checks passed.");
